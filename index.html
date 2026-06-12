@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Creator Portal Prototype</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <main class="shell">
+    <section class="topbar">
+      <div>
+        <p class="eyebrow">Creator Portal MVP</p>
+        <h1>Diamonds, tiers & payout</h1>
+        <p id="period" class="muted"></p>
+      </div>
+      <div class="pill" id="updated">Prototype</div>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="creator">Creator</button>
+      <button class="tab" data-tab="teams">Teams</button>
+      <button class="tab" data-tab="admin">Admin</button>
+    </nav>
+
+    <section id="creator" class="panel active">
+      <div class="control-card">
+        <label for="creatorSelect">Preview creator login</label>
+        <select id="creatorSelect"></select>
+      </div>
+
+      <article class="hero-card">
+        <div class="hero-head">
+          <div>
+            <p class="eyebrow">Welcome back</p>
+            <h2 id="username">@creator</h2>
+          </div>
+          <span id="tierBadge" class="tier-badge">Tier</span>
+        </div>
+
+        <div class="diamond-number"><span id="diamonds">0</span><small>💎</small></div>
+        <p class="muted">Diamonds this month</p>
+
+        <div class="progress-row">
+          <span id="progressLabel">0%</span>
+          <span id="nextGoal">0 to next tier</span>
+        </div>
+        <div class="bar"><div id="barFill"></div></div>
+      </article>
+
+      <section class="grid">
+        <article class="card payout">
+          <p class="eyebrow">Estimated payout</p>
+          <h3><span id="payout">0</span> 💎</h3>
+          <p id="rateText" class="muted">Rate</p>
+          <div class="split">
+            <span>Base</span><strong id="base">0 💎</strong>
+          </div>
+          <div class="split">
+            <span>Bonus</span><strong id="bonus">0 💎</strong>
+          </div>
+        </article>
+
+        <article class="card">
+          <p class="eyebrow">Last month</p>
+          <h3><span id="lastDiamonds">0</span> 💎</h3>
+          <p id="lastTier" class="muted">Tier</p>
+          <div class="split">
+            <span>Last payout</span><strong id="lastPayout">0 💎</strong>
+          </div>
+        </article>
+
+        <article class="card">
+          <p class="eyebrow">Creator activity</p>
+          <div class="mini-stats">
+            <div><strong id="liveDays">0</strong><span>valid live days</span></div>
+            <div><strong id="streams">0</strong><span>streams</span></div>
+            <div><strong id="followers">0</strong><span>new followers</span></div>
+          </div>
+        </article>
+
+        <article class="card callout" id="callout">
+          <p class="eyebrow">Next action</p>
+          <h3 id="calloutTitle">Keep pushing</h3>
+          <p id="calloutBody">Goal text</p>
+        </article>
+      </section>
+    </section>
+
+    <section id="teams" class="panel">
+      <section class="summary-grid">
+        <article class="card"><p class="eyebrow">Total diamonds</p><h3 id="totalDiamonds">0</h3></article>
+        <article class="card"><p class="eyebrow">Creators</p><h3 id="creatorCount">0</h3></article>
+        <article class="card"><p class="eyebrow">Est. payouts</p><h3 id="totalPayout">0 💎</h3></article>
+      </section>
+      <article class="card">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Team leaderboard</p>
+            <h2>Current month</h2>
+          </div>
+        </div>
+        <div id="teamList" class="list"></div>
+      </article>
+    </section>
+
+    <section id="admin" class="panel">
+      <article class="card">
+        <p class="eyebrow">Admin prototype</p>
+        <h2>Import flow</h2>
+        <ol class="steps">
+          <li>Apify actor runs and exports current creator data.</li>
+          <li>Actor normalizes the rows into creator snapshots.</li>
+          <li>Supabase stores creators, teams, tiers, and payout snapshots.</li>
+          <li>Creators log in and only see their own dashboard.</li>
+        </ol>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Top creators</p>
+        <div id="creatorList" class="list"></div>
+      </article>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
